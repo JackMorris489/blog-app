@@ -14,7 +14,7 @@ app.use(methodOverride("_method"));
 
 // in-memory "database" for posts using an array
 let posts = [];
-let idCounter = 1;    // first post will get id number 1 by starting at 0
+let idCounter = 1;    // first post will get id number 1
 
 /* === Routing === */
 // displaying the blog page
@@ -34,7 +34,7 @@ app.post("/posts", (req, res) => {
   const now = new Date();
   posts.push({
     // base post fields
-    id: idCounter++,
+    id: idCounter++,    // use postfix so that it will use the value first before incrementing
     title,
     content,
     author: author || "Anonymous",    // set author data to Anonymous if no author data is input
