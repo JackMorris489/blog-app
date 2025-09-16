@@ -1,0 +1,9 @@
+<%- include("layout", { body: `
+  <h1>New Post</h1>
+  <form action="/posts" method="POST" class="form">
+    <input type="text" name="author" placeholder="Your Name (optional)">
+    <input type="text" name="title" placeholder="Title" required>
+    <textarea name="content" placeholder="Write your post..." required></textarea>
+    <button type="submit">Create Post</button>
+  </form>
+` }) %>

@@ -1,0 +1,12 @@
+<%- include("layout", { body: `
+  <h1>Edit Post</h1>
+  <p><small class="date">Originally posted by ${post.author} on ${post.date}</small></p>
+  ${post.updatedBy ? `<p><small class="date">Last updated by ${post.updatedBy} on ${post.updatedAt}</small></p>` : ""}
+  
+  <form action="/posts/${post.id}?_method=PUT" method="POST" class="form">
+    <input type="text" name="author" value="${post.author}" placeholder="Update Author">
+    <input type="text" name="title" value="${post.title}" required>
+    <textarea name="content" required>${post.content}</textarea>
+    <button type="submit">Update Post</button>
+  </form>
+` }) %>

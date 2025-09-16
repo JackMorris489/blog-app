@@ -1,0 +1,19 @@
+<%- include("layout", { body: `
+  <h1>Jack's Synth Blogs</h1>
+  ${posts.length === 0 
+    ? "<p>No posts have been made yet. Want to <a href='/posts/new'>Create one</a>?</p>" 
+    : posts.map(post => `
+        <div class="card">
+          <h2>${post.title}</h2>
+          <small class="date">By ${post.author} on ${post.date}</small>
+          ${post.updatedBy ? `<small class="date">Updated by ${post.updatedBy} on ${post.updatedAt}</small>` : ""}
+          <p class="post-content">${post.content}</p>
+          <div class="actions">
+            <a href="/posts/${post.id}/edit">Edit</a>
+            <form action="/posts/${post.id}?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      `).join("")}
+` }) %>
